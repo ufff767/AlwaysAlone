@@ -1,0 +1,111 @@
+﻿<Window x:Class="AlwaysAlone.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="AlwaysAlone"
+        Height="650"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#1E1E2E">
+
+    <Window.Resources>
+
+        <!-- Кнопки -->
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#7B2CBF"/>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#9D4EDD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Текст -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT MENU -->
+        <Border Grid.Column="0"
+                Background="#2A2A40">
+
+            <StackPanel Margin="20">
+
+                <TextBlock Text="AlwaysAlone"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Margin="0,20,0,40"
+                           HorizontalAlignment="Center"/>
+
+                <Button x:Name="btnUsers"
+                        Content="Пользователи"
+                        Click="btnUsers_Click"/>
+
+                <Button x:Name="btnProducts"
+                        Content="Товары"
+                        Click="btnProducts_Click"/>
+
+                <Button x:Name="btnOrders"
+                        Content="Заказы"
+                        Click="btnOrders_Click"/>
+
+                <Button x:Name="btnStats"
+                    Content="Статистика"
+        Click="btnStats_Click"/>
+
+                <Button x:Name="btnLogout"
+                        Content="Выход"
+                        Background="#D00000"
+                        Margin="0,50,0,0"
+                        Click="btnLogout_Click"/>
+
+                
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- RIGHT CONTENT -->
+        <Grid Grid.Column="1">
+
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Text="Добро пожаловать"
+                           FontSize="40"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Система управления магазином"
+                           FontSize="18"
+                           Margin="0,15,0,0"
+                           Foreground="#C77DFF"
+                           HorizontalAlignment="Center"/>
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

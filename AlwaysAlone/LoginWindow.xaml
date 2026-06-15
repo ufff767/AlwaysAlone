@@ -1,0 +1,100 @@
+﻿<Window x:Class="AlwaysAlone.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация"
+        Height="600"
+        Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#1E1B3A">
+
+    <Grid>
+
+        <Border Width="380"
+                Height="500"
+                Background="#2A2550"
+                CornerRadius="20"
+                Padding="30"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+
+            <StackPanel>
+
+                <TextBlock Text="Авторизация"
+                           FontSize="42"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,40"/>
+
+                <TextBlock Text="Логин"
+                           Foreground="White"
+                           FontSize="18"
+                           Margin="0,0,0,8"/>
+
+                <TextBox x:Name="txtLogin"
+                         Height="45"
+                         FontSize="18"
+                         Margin="0,0,0,25"
+                         Background="#3A3566"
+                         Foreground="White"
+                         BorderBrush="#D946EF"
+                         BorderThickness="2"/>
+
+                <TextBlock Text="Пароль"
+                           Foreground="White"
+                           FontSize="18"
+                           Margin="0,0,0,8"/>
+
+                <PasswordBox x:Name="txtPassword"
+                             Height="45"
+                             FontSize="18"
+                             Margin="0,0,0,35"
+                             Background="#3A3566"
+                             Foreground="White"
+                             BorderBrush="#D946EF"
+                             BorderThickness="2"/>
+
+                <Button x:Name="btnLogin"
+                        Content="Войти"
+                        Height="50"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="0,0,0,15"
+                        Click="btnLogin_Click">
+
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#5B21B6" Offset="0"/>
+                            <GradientStop Color="#7C3AED" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+
+                </Button>
+
+                <Button x:Name="btnRegister"
+                        Content="Регистрация"
+                        Height="45"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="btnRegister_Click">
+
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#5B21B6" Offset="0"/>
+                            <GradientStop Color="#7C3AED" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+
+                </Button>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</Window>

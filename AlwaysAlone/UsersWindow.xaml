@@ -1,0 +1,251 @@
+﻿<Window x:Class="AlwaysAlone.UsersWindow"
+
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+        Title="Пользователи"
+
+        Height="650"
+
+        Width="1200"
+
+        WindowStartupLocation="CenterScreen"
+
+        Background="#1E1B3A">
+    <Window.Resources>
+
+        <Style x:Key="DarkHeaderStyle"
+           TargetType="DataGridColumnHeader">
+
+            <Setter Property="Background"
+                Value="#3A3566"/>
+
+            <Setter Property="Foreground"
+                Value="White"/>
+
+            <Setter Property="FontWeight"
+                Value="Bold"/>
+
+            <Setter Property="FontSize"
+                Value="15"/>
+
+            <Setter Property="Height"
+                Value="45"/>
+
+            <Setter Property="BorderBrush"
+                Value="#3A3566"/>
+
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="15">
+
+        <Grid.ColumnDefinitions>
+
+            <ColumnDefinition Width="3*"/>
+
+            <ColumnDefinition Width="1.2*"/>
+
+        </Grid.ColumnDefinitions>
+
+        <!-- TABLE -->
+
+        <Border Grid.Column="0"
+
+                Background="#2A2550"
+
+                CornerRadius="15"
+
+                Padding="10"
+
+                Margin="0,0,15,0">
+
+            <DataGrid x:Name="dgUsers"
+                      ColumnHeaderStyle="{StaticResource DarkHeaderStyle}"
+
+                      AutoGenerateColumns="True"
+
+                      Background="#2A2550"
+
+                      Foreground="White"
+
+                      BorderThickness="0"
+
+                      RowBackground="#2A2550"
+
+                      AlternatingRowBackground="#332D63"
+
+                      HeadersVisibility="Column"
+
+                      SelectionChanged="dgUsers_SelectionChanged"/>
+
+        </Border>
+
+        <!-- RIGHT PANEL -->
+
+        <Border Grid.Column="1"
+
+                Background="#2A2550"
+
+                CornerRadius="15"
+
+                Padding="20">
+
+            <StackPanel>
+
+                <TextBlock Text="Логин"
+
+                           Foreground="White"
+
+                           FontSize="16"/>
+
+                <TextBox x:Name="txtLogin"
+
+                         Height="40"
+
+                         Margin="0,5,0,15"
+
+                         Background="White"
+
+                         Foreground="White"
+
+                         BorderBrush="#8B5CF6"
+
+                         BorderThickness="2"/>
+
+                <TextBlock Text="Пароль"
+
+                           Foreground="White"
+
+                           FontSize="16"/>
+
+                <TextBox x:Name="txtPassword"
+
+                         Height="40"
+
+                         Margin="0,5,0,15"
+
+                         Background="White"
+
+                         Foreground="White"
+
+                         BorderBrush="#8B5CF6"
+
+                         BorderThickness="2"/>
+
+                <TextBlock Text="ФИО"
+
+                           Foreground="White"
+
+                           FontSize="16"/>
+
+                <TextBox x:Name="txtFullName"
+
+                         Height="40"
+
+                         Margin="0,5,0,15"
+
+                         Background="White"
+
+                         Foreground="White"
+
+                         BorderBrush="#8B5CF6"
+
+                         BorderThickness="2"/>
+
+                <TextBlock Text="Роль"
+
+                           Foreground="White"
+
+                           FontSize="16"/>
+
+                <ComboBox x:Name="cmbRoles" 
+
+                          Height="40"
+
+                          Margin="0,5,0,25"
+
+                          Background="#3A3566"
+
+                          Foreground="Black"
+
+                          BorderBrush="#8B5CF6"
+
+                          BorderThickness="2">
+
+                    <ComboBoxItem Content="Admin" />
+
+                    <ComboBoxItem Content="Manager"/>
+
+                    <ComboBoxItem Content="User"/>
+
+                </ComboBox>
+
+                <!-- BUTTONS -->
+
+                <Button x:Name="btnAdd"
+
+                        Content="Добавить"
+
+                        Height="45"
+
+                        FontSize="16"
+
+                        FontWeight="Bold"
+
+                        Foreground="White"
+
+                        BorderThickness="0"
+
+                        Margin="0,0,0,10"
+
+                        Click="btnAdd_Click"
+
+                        Background="#7C3AED"/>
+
+                <Button x:Name="btnUpdate"
+
+                        Content="Изменить"
+
+                        Height="45"
+
+                        FontSize="16"
+
+                        FontWeight="Bold"
+
+                        Foreground="White"
+                        BorderThickness="0"
+
+                        Margin="0,0,0,10"
+
+                        Click="btnUpdate_Click"
+
+                        Background="#5B21B6"/>
+
+                <Button x:Name="btnDelete"
+
+                        Content="Удалить"
+
+                        Height="45"
+
+                        FontSize="16"
+
+                        FontWeight="Bold"
+
+                        Foreground="White"
+
+                        BorderThickness="0"
+
+                        Click="btnDelete_Click"
+
+                        Background="#DC2626"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window> 
